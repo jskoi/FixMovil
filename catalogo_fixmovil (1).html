@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>FixMovil - Catálogo Pantallas</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#0B1F5B;--navy2:#081545;--orange:#FF6B1A;--orange2:#e55a0d;
+  --white:#fff;--gray:#f4f5f8;--gray2:#e8eaf0;--gray3:#9098b1;
+  --text:#1c2a4a;--green:#25D366;
+}
+body{font-family:'Poppins',sans-serif;background:var(--gray);color:var(--text);min-height:100vh;}
+
+/* HEADER */
+.header{background:linear-gradient(135deg,var(--navy2) 0%,var(--navy) 100%);padding:0;position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(8,21,69,.5);}
+.h-top{display:flex;align-items:center;gap:12px;padding:12px 14px 8px;}
+.logo-circle{width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.3);}
+.logo-circle img{width:44px;height:44px;border-radius:50%;object-fit:cover;}
+.brand{flex:1;}
+.brand-name{font-family:'Rajdhani',sans-serif;font-size:21px;font-weight:700;color:#fff;line-height:1;}
+.brand-name span{color:var(--orange);}
+.brand-sub{font-size:9px;color:rgba(255,255,255,.55);letter-spacing:2px;text-transform:uppercase;}
+.badge-count{background:var(--orange);color:#fff;font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;white-space:nowrap;}
+
+.search-wrap{padding:0 12px 12px;}
+.search-box{display:flex;align-items:center;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:0 12px;gap:8px;transition:.2s;}
+.search-box:focus-within{background:rgba(255,255,255,.2);border-color:var(--orange);}
+.search-box svg{color:rgba(255,255,255,.45);flex-shrink:0;}
+.search-input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:14px;padding:10px 0;font-family:'Poppins',sans-serif;}
+.search-input::placeholder{color:rgba(255,255,255,.4);}
+.search-clear{background:none;border:none;cursor:pointer;color:rgba(255,255,255,.5);font-size:17px;padding:2px;display:none;}
+.search-clear.on{display:block;}
+
+/* CHIPS */
+.chips{display:flex;gap:7px;padding:10px 12px;overflow-x:auto;scrollbar-width:none;background:#fff;border-bottom:1px solid var(--gray2);}
+.chips::-webkit-scrollbar{display:none;}
+.chip{flex-shrink:0;background:var(--gray2);border:1.5px solid transparent;color:var(--text);font-size:12px;font-weight:500;padding:5px 13px;border-radius:20px;cursor:pointer;white-space:nowrap;transition:.15s;font-family:'Poppins',sans-serif;}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy);}
+.chip:hover:not(.on){background:#dde1ed;}
+
+/* SORT BAR */
+.sort-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#fff;border-bottom:1px solid var(--gray2);}
+.res-text{font-size:12px;color:var(--gray3);}
+.res-text b{color:var(--text);}
+.sort-sel{background:var(--gray2);border:none;color:var(--text);font-size:12px;font-weight:500;padding:5px 9px;border-radius:8px;cursor:pointer;outline:none;font-family:'Poppins',sans-serif;}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:10px;}
+
+/* CARD */
+.card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--gray2);cursor:pointer;transition:transform .15s,box-shadow .15s;position:relative;}
+.card:active{transform:scale(.97);}
+.card-img{width:100%;height:140px;background:var(--gray);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
+.card-img img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s;}
+.card-img img.ok{opacity:1;}
+.ph{display:flex;flex-direction:column;align-items:center;gap:4px;position:absolute;inset:0;justify-content:center;}
+.ph svg{width:38px;height:38px;color:var(--gray2);}
+.ph span{font-size:10px;color:var(--gray3);font-weight:500;}
+
+.badge{position:absolute;top:7px;right:7px;font-size:8px;font-weight:700;padding:3px 6px;border-radius:6px;letter-spacing:.5px;text-transform:uppercase;}
+.b-amoled{background:#1a1a2e;color:#a78bfa;}
+.b-incell{background:#e8f5e9;color:#2e7d32;}
+.b-orig{background:#fff3e0;color:#e65100;}
+
+.card-body{padding:9px 10px 11px;}
+.card-brand{font-size:10px;font-weight:600;color:var(--orange);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;}
+.card-name{font-size:11.5px;font-weight:500;color:var(--text);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:32px;}
+.card-foot{margin-top:8px;display:flex;align-items:center;justify-content:space-between;}
+.price{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;color:var(--navy);}
+.price-sub{font-size:10px;color:var(--gray3);}
+
+/* WA FLOAT BTN */
+.wa-float{position:fixed;bottom:20px;right:14px;z-index:60;width:52px;height:52px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(37,211,102,.45);text-decoration:none;transition:transform .15s;}
+.wa-float:active{transform:scale(.92);}
+.wa-float svg{width:28px;height:28px;fill:#fff;}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(8,21,69,.72);z-index:200;display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .25s;}
+.overlay.on{opacity:1;pointer-events:all;}
+.modal{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:18px 18px 36px;transform:translateY(100%);transition:transform .3s cubic-bezier(.32,.72,0,1);max-height:88vh;overflow-y:auto;}
+.overlay.on .modal{transform:translateY(0);}
+.m-handle{width:36px;height:4px;background:var(--gray2);border-radius:2px;margin:0 auto 16px;}
+.m-img{width:100%;height:210px;background:var(--gray);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:14px;}
+.m-img img{width:100%;height:100%;object-fit:cover;}
+.m-brand{font-size:11px;font-weight:600;color:var(--orange);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+.m-name{font-size:17px;font-weight:600;color:var(--text);line-height:1.4;margin-bottom:14px;}
+.m-price-box{background:var(--gray);border-radius:12px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.m-price-lbl{font-size:12px;color:var(--gray3);}
+.m-price{font-family:'Rajdhani',sans-serif;font-size:30px;font-weight:700;color:var(--navy);}
+.m-price-cur{font-size:12px;color:var(--gray3);}
+.wa-btn{width:100%;background:var(--green);color:#fff;border:none;padding:14px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:background .15s;}
+.wa-btn:active{background:#1fb558;}
+.wa-btn svg{width:20px;height:20px;fill:#fff;}
+.close-btn{width:100%;background:var(--gray2);color:var(--text);border:none;padding:12px;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;font-family:'Poppins',sans-serif;margin-top:8px;}
+
+/* EMPTY */
+.empty{grid-column:1/-1;text-align:center;padding:50px 20px;}
+.empty-ic{font-size:44px;margin-bottom:10px;}
+.empty-t{font-size:15px;font-weight:600;color:var(--gray3);margin-bottom:4px;}
+.empty-s{font-size:12px;color:var(--gray3);}
+
+/* SCROLL TOP */
+.scroll-top{position:fixed;bottom:82px;right:14px;width:40px;height:40px;background:var(--navy);color:#fff;border:none;border-radius:50%;font-size:17px;cursor:pointer;box-shadow:0 3px 12px rgba(11,31,91,.35);display:none;align-items:center;justify-content:center;z-index:50;}
+.scroll-top.on{display:flex;}
+.scroll-top:active{transform:scale(.92);}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="h-top">
+    <div class="logo-circle">
+      <img src="data:image/png;base64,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" alt="FixMovil"/>
+    </div>
+    <div class="brand">
+      <div class="brand-name">Fix<span>Movil</span></div>
+      <div class="brand-sub">Importaciones · Pantallas</div>
+    </div>
+    <div class="badge-count" id="badge-cnt">344</div>
+  </div>
+  <div class="search-wrap">
+    <div class="search-box">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" class="search-input" id="srch" placeholder="Buscar modelo..." autocomplete="off" spellcheck="false" oninput="onSearch()"/>
+      <button class="search-clear" id="clr" onclick="clearSearch()">✕</button>
+    </div>
+  </div>
+</div>
+
+<div class="chips" id="chips">
+  <div class="chip on" data-b="Todos" onclick="setChip(this)">Todos</div>
+  <div class="chip" data-b="Samsung" onclick="setChip(this)">Samsung</div>
+  <div class="chip" data-b="Xiaomi" onclick="setChip(this)">Xiaomi</div>
+  <div class="chip" data-b="Motorola" onclick="setChip(this)">Motorola</div>
+  <div class="chip" data-b="Huawei" onclick="setChip(this)">Huawei</div>
+  <div class="chip" data-b="Honor" onclick="setChip(this)">Honor</div>
+  <div class="chip" data-b="iPhone" onclick="setChip(this)">iPhone</div>
+  <div class="chip" data-b="Oppo/Realme" onclick="setChip(this)">Oppo/Realme</div>
+  <div class="chip" data-b="ZTE" onclick="setChip(this)">ZTE</div>
+  <div class="chip" data-b="LG" onclick="setChip(this)">LG</div>
+  <div class="chip" data-b="Vivo" onclick="setChip(this)">Vivo</div>
+  <div class="chip" data-b="Nokia" onclick="setChip(this)">Nokia</div>
+  <div class="chip" data-b="Tecno/Infinix" onclick="setChip(this)">Tecno/Infinix</div>
+  <div class="chip" data-b="Otros" onclick="setChip(this)">Otros</div>
+</div>
+
+<div class="sort-bar">
+  <span class="res-text"><b id="rcnt">344</b> resultados</span>
+  <select class="sort-sel" onchange="render()">
+    <option value="def">Orden original</option>
+    <option value="pa">Precio: menor a mayor</option>
+    <option value="pd">Precio: mayor a menor</option>
+    <option value="az">Nombre A-Z</option>
+  </select>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<!-- WA FLOAT -->
+<a class="wa-float" href="https://wa.me/51976284614?text=Hola%20FixMovil%2C%20quisiera%20informaci%C3%B3n%20sobre%20sus%20pantallas" target="_blank" title="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
+
+<button class="scroll-top" id="stb" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- MODAL -->
+<div class="overlay" id="ovl" onclick="maybeClose(event)">
+  <div class="modal">
+    <div class="m-handle"></div>
+    <div class="m-img"><img id="mimg" src="" alt=""/></div>
+    <div class="m-brand" id="mbrnd"></div>
+    <div class="m-name" id="mname"></div>
+    <div class="m-price-box">
+      <span class="m-price-lbl">Precio de venta</span>
+      <span><span class="m-price" id="mprice"></span> <span class="m-price-cur">Soles</span></span>
+    </div>
+    <a class="wa-btn" id="wabtn" href="#" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      Consultar por WhatsApp
+    </a>
+    <button class="close-btn" onclick="closeModal()">Cerrar</button>
+  </div>
+</div>
+
+<script>
+const WA = '51976284614';
+// Image URL builder using itouchperu.pe pattern
+function makeSlug(n, b) {
+  let s = n.replace(/^P\.\s*/i,'').toLowerCase();
+  // normalize
+  s = s.replace(/[áà]/g,'a').replace(/[éè]/g,'e').replace(/[íì]/g,'i').replace(/[óò]/g,'o').replace(/[úù]/g,'u');
+  s = s.replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'');
+  return 'pantalla-' + s;
+}
+
+function imgUrl(item) {
+  const slug = makeSlug(item.n, item.b);
+  return `https://itouchperu.pe/wp-content/uploads/2024/01/${slug}-300x300.jpg`;
+}
+
+// Better: use itouchperu product page URL to load
+function productUrl(item) {
+  const slug = makeSlug(item.n, item.b);
+  return `https://itouchperu.pe/producto/${slug}/`;
+}
+
+const RAW=[{"n":"Magic 5 lite AMOLED","p":120,"b":"Honor","s":"magic-5-lite"},{"n":"Magic 6 lite AMOLED","p":150,"b":"Honor","s":"magic-6-lite"},{"n":"Magic 7 lite AMOLED","p":160,"b":"Honor","s":"magic-7-lite"},{"n":"P. HONOR 400 LITE - X70I AMOLED","p":165,"b":"Honor","s":"honor-400-lite"},{"n":"P. HONOR 8X","p":50,"b":"Honor","s":"honor-8x"},{"n":"P. HONOR X6 - X6S - X8 5G - HONOR 70 LITE","p":45,"b":"Honor","s":"honor-x6"},{"n":"P. HONOR X6A - X5B - X5 PLUS","p":45,"b":"Honor","s":"honor-x6a"},{"n":"P. HONOR X6B","p":50,"b":"Honor","s":"honor-x6b"},{"n":"P. HONOR X6C","p":55,"b":"Honor","s":"honor-x6c"},{"n":"P. HONOR X7 - X7 2020","p":45,"b":"Honor","s":"honor-x7"},{"n":"P. HONOR X7A","p":45,"b":"Honor","s":"honor-x7a"},{"n":"P. HONOR X7B","p":50,"b":"Honor","s":"honor-x7b"},{"n":"P. HONOR X7C - X6B 5G","p":50,"b":"Honor","s":"honor-x7c"},{"n":"P. HONOR X8","p":48,"b":"Honor","s":"honor-x8"},{"n":"P. HONOR X8 CON BASE","p":60,"b":"Honor","s":"honor-x8-con-base"},{"n":"P. HONOR X8A - HONOR 90 LITE","p":45,"b":"Honor","s":"honor-x8a"},{"n":"P. HONOR X8A - HONOR 90 LITE CON BASE","p":60,"b":"Honor","s":"honor-x8a-con-base"},{"n":"P. HONOR X8B - X8C - 200 LITE AMOLED","p":120,"b":"Honor","s":"honor-x8b"},{"n":"P. HONOR X9 ORIGINAL","p":50,"b":"Honor","s":"honor-x9"},{"n":"P. HUAWEI G PLAY MINI","p":35,"b":"Huawei","s":"huawei-g-play-mini"},{"n":"P. HUAWEI NOVA 5T","p":45,"b":"Huawei","s":"huawei-nova-5t"},{"n":"P. HUAWEI NOVA 8I - HONOR X20 - HONOR 50 LITE","p":50,"b":"Huawei","s":"huawei-nova-8i"},{"n":"P. HUAWEI NOVA PLUS","p":50,"b":"Huawei","s":"huawei-nova-plus"},{"n":"P. HUAWEI NOVA Y60","p":50,"b":"Huawei","s":"huawei-nova-y60"},{"n":"P. HUAWEI NOVA Y70","p":45,"b":"Huawei","s":"huawei-nova-y70"},{"n":"P. HUAWEI P10 LITE","p":35,"b":"Huawei","s":"huawei-p10-lite"},{"n":"P. HUAWEI P20 LITE","p":45,"b":"Huawei","s":"huawei-p20-lite"},{"n":"P. HUAWEI P30 AMOLED","p":150,"b":"Huawei","s":"huawei-p30"},{"n":"P. HUAWEI P30 LITE COPIA","p":45,"b":"Huawei","s":"huawei-p30-lite"},{"n":"P. HUAWEI P30 LITE ORIGINAL","p":55,"b":"Huawei","s":"huawei-p30-lite-original"},{"n":"P. HUAWEI P40 LITE","p":40,"b":"Huawei","s":"huawei-p40-lite"},{"n":"P. HUAWEI P8 LITE NEGRO","p":35,"b":"Huawei","s":"huawei-p8-lite"},{"n":"P. HUAWEI P9 LITE SMART - NEGRO","p":35,"b":"Huawei","s":"huawei-p9-lite"},{"n":"P. HUAWEI PSMART 2018 ORIGINAL","p":40,"b":"Huawei","s":"huawei-psmart-2018"},{"n":"P. HUAWEI PSMART 2019 COPIA","p":45,"b":"Huawei","s":"huawei-psmart-2019"},{"n":"P. HUAWEI PSMART 2019 ORIGINAL","p":55,"b":"Huawei","s":"huawei-psmart-2019-original"},{"n":"P. HUAWEI Y5 2017 - Y5 PRO","p":40,"b":"Huawei","s":"huawei-y5-2017"},{"n":"P. HUAWEI Y5 2018 / Y5P","p":45,"b":"Huawei","s":"huawei-y5-2018"},{"n":"P. HUAWEI Y5 2019","p":45,"b":"Huawei","s":"huawei-y5-2019"},{"n":"P. HUAWEI Y5 II NEGRO","p":35,"b":"Huawei","s":"huawei-y5-ii"},{"n":"P. HUAWEI Y6","p":35,"b":"Huawei","s":"huawei-y6"},{"n":"P. HUAWEI Y6 2018","p":45,"b":"Huawei","s":"huawei-y6-2018"},{"n":"P. HUAWEI Y6 2019","p":45,"b":"Huawei","s":"huawei-y6-2019"},{"n":"P. HUAWEI Y6P","p":45,"b":"Huawei","s":"huawei-y6p"},{"n":"P. HUAWEI Y7 2018 NEGRO - Y7 PRO","p":45,"b":"Huawei","s":"huawei-y7-2018"},{"n":"P. HUAWEI Y7 2019","p":45,"b":"Huawei","s":"huawei-y7-2019"},{"n":"P. HUAWEI Y7 NEGRO","p":45,"b":"Huawei","s":"huawei-y7"},{"n":"P. HUAWEI Y7A / P SMART 2021","p":45,"b":"Huawei","s":"huawei-y7a"},{"n":"P. HUAWEI Y7P","p":45,"b":"Huawei","s":"huawei-y7p"},{"n":"P. HUAWEI Y8P INCELL","p":50,"b":"Huawei","s":"huawei-y8p"},{"n":"P. HUAWEI Y9 2018","p":45,"b":"Huawei","s":"huawei-y9-2018"},{"n":"P. HUAWEI Y9 2019 - Y8S COPIA","p":45,"b":"Huawei","s":"huawei-y9-2019"},{"n":"P. HUAWEI Y9 2019 - Y8S ORIGINAL","p":55,"b":"Huawei","s":"huawei-y9-2019-original"},{"n":"P. HUAWEI Y9 PRIME 2019 - Y9S - HONOR 9X COPIA","p":45,"b":"Huawei","s":"huawei-y9-prime-2019"},{"n":"P. HUAWEI Y9 PRIME 2019 - Y9S - HONOR 9X ORIGINAL","p":55,"b":"Huawei","s":"huawei-y9-prime-2019-original"},{"n":"P. HUAWEI Y9A","p":50,"b":"Huawei","s":"huawei-y9a"},{"n":"P. IPHONE 11 gx","p":75,"b":"iPhone","s":"iphone-11"},{"n":"P. IPHONE 6S NEGRO","p":50,"b":"iPhone","s":"iphone-6s"},{"n":"P. IPHONE 7 PLUS NEGRO","p":60,"b":"iPhone","s":"iphone-7-plus"},{"n":"P. IPHONE 7G NEGRO","p":50,"b":"iPhone","s":"iphone-7"},{"n":"P. IPHONE 8 PLUS","p":60,"b":"iPhone","s":"iphone-8-plus"},{"n":"P. IPHONE 8G NEGRO","p":50,"b":"iPhone","s":"iphone-8"},{"n":"P. IPHONE X AMOLED","p":100,"b":"iPhone","s":"iphone-x"},{"n":"P. IPHONE XR (GX)","p":75,"b":"iPhone","s":"iphone-xr"},{"n":"P. IPHONE XS AMOLED","p":100,"b":"iPhone","s":"iphone-xs"},{"n":"P. LCD ALTRON CON CHIP","p":45,"b":"Otros","s":"altron"},{"n":"P. LCD SAMSUNG T113 - T110","p":45,"b":"Samsung","s":"samsung-t113"},{"n":"P. LG G4 STYLUS C/B","p":55,"b":"LG","s":"lg-g4-stylus"},{"n":"P. LG K10 C/B","p":50,"b":"LG","s":"lg-k10"},{"n":"P. LG K20 - K20 PLUS C/B","p":40,"b":"LG","s":"lg-k20"},{"n":"P. LG K200","p":55,"b":"LG","s":"lg-k200"},{"n":"P. LG K22","p":45,"b":"LG","s":"lg-k22"},{"n":"P. LG K4 2017 C/B","p":40,"b":"LG","s":"lg-k4-2017"},{"n":"P. LG K40","p":45,"b":"LG","s":"lg-k40"},{"n":"P. LG K40S","p":45,"b":"LG","s":"lg-k40s"},{"n":"P. LG K41S","p":45,"b":"LG","s":"lg-k41s"},{"n":"P. LG K42 - K52 - K62","p":45,"b":"LG","s":"lg-k42"},{"n":"P. LG K5 C/B","p":50,"b":"LG","s":"lg-k5"},{"n":"P. LG K50 - Q60","p":50,"b":"LG","s":"lg-k50"},{"n":"P. LG K50S - K51","p":50,"b":"LG","s":"lg-k50s"},{"n":"P. LG K51S","p":45,"b":"LG","s":"lg-k51s"},{"n":"P. LG K61","p":50,"b":"LG","s":"lg-k61"},{"n":"P. LG STYLUS 2 C/B","p":45,"b":"LG","s":"lg-stylus-2"},{"n":"P. MOTOROLA E13","p":45,"b":"Motorola","s":"motorola-e13"},{"n":"P. MOTOROLA E20","p":45,"b":"Motorola","s":"motorola-e20"},{"n":"P. MOTOROLA E22 - E22I","p":45,"b":"Motorola","s":"motorola-e22"},{"n":"P. MOTOROLA E30 - E40","p":45,"b":"Motorola","s":"motorola-e30"},{"n":"P. MOTOROLA E32 - G22 ORIGINAL","p":45,"b":"Motorola","s":"motorola-e32"},{"n":"P. MOTOROLA E4 PLUS","p":45,"b":"Motorola","s":"motorola-e4-plus"},{"n":"P. MOTOROLA E5 PLUS","p":45,"b":"Motorola","s":"motorola-e5-plus"},{"n":"P. MOTOROLA E6 PLUS","p":43,"b":"Motorola","s":"motorola-e6-plus"},{"n":"P. MOTOROLA E6S - E6I","p":45,"b":"Motorola","s":"motorola-e6s"},{"n":"P. MOTOROLA E7 / E7I POWER / E7 POWER","p":45,"b":"Motorola","s":"motorola-e7"},{"n":"P. MOTOROLA E7 PLUS / G9 PLAY","p":45,"b":"Motorola","s":"motorola-e7-plus"},{"n":"P. MOTOROLA EDGE 20 LITE AMOLED","p":140,"b":"Motorola","s":"motorola-edge-20-lite"},{"n":"P. MOTOROLA G04 - G04S - E14 - G24 - G24 POWER ORIGINAL","p":45,"b":"Motorola","s":"motorola-g04"},{"n":"P. MOTOROLA G05 / G15 / E15 / G35 / G45 / G55 / G75 4g/ G85","p":50,"b":"Motorola","s":"motorola-g05"},{"n":"P. MOTOROLA G10 - G20 - G30","p":45,"b":"Motorola","s":"motorola-g10"},{"n":"P. MOTOROLA G100","p":65,"b":"Motorola","s":"motorola-g100"},{"n":"P. MOTOROLA G13 - G23 - G34 5G - G53 5G","p":45,"b":"Motorola","s":"motorola-g13"},{"n":"P. MOTOROLA G14 - G54","p":50,"b":"Motorola","s":"motorola-g14"},{"n":"P. MOTOROLA G2 C/B","p":50,"b":"Motorola","s":"motorola-g2"},{"n":"P. MOTOROLA G200","p":70,"b":"Motorola","s":"motorola-g200"},{"n":"P. MOTOROLA G3","p":45,"b":"Motorola","s":"motorola-g3"},{"n":"P. MOTOROLA G31 - G41 - G71 AMOLED","p":110,"b":"Motorola","s":"motorola-g31-amoled"},{"n":"P. MOTOROLA G31 - G41 - G71 INCELL","p":60,"b":"Motorola","s":"motorola-g31-incell"},{"n":"P. MOTOROLA G32 - G73","p":50,"b":"Motorola","s":"motorola-g32"},{"n":"P. MOTOROLA G50 4G","p":45,"b":"Motorola","s":"motorola-g50-4g"},{"n":"P. MOTOROLA G50 5G","p":48,"b":"Motorola","s":"motorola-g50-5g"},{"n":"P. MOTOROLA G51 5G - G60S - G60","p":48,"b":"Motorola","s":"motorola-g51"},{"n":"P. MOTOROLA G6 PLAY - E5","p":45,"b":"Motorola","s":"motorola-g6-play"},{"n":"P. MOTOROLA G6 PLUS","p":45,"b":"Motorola","s":"motorola-g6-plus"},{"n":"P. MOTOROLA G7 PLUS - G7","p":50,"b":"Motorola","s":"motorola-g7"},{"n":"P. MOTOROLA G7 POWER","p":45,"b":"Motorola","s":"motorola-g7-power"},{"n":"P. MOTOROLA G75 5g","p":60,"b":"Motorola","s":"motorola-g75"},{"n":"P. MOTOROLA G8","p":45,"b":"Motorola","s":"motorola-g8"},{"n":"P. MOTOROLA G8 PLUS","p":48,"b":"Motorola","s":"motorola-g8-plus"},{"n":"P. MOTOROLA G8 POWER","p":48,"b":"Motorola","s":"motorola-g8-power"},{"n":"P. MOTOROLA G8 POWER LITE","p":48,"b":"Motorola","s":"motorola-g8-power-lite"},{"n":"P. MOTOROLA G9 PLUS","p":48,"b":"Motorola","s":"motorola-g9-plus"},{"n":"P. MOTOROLA G9 POWER","p":48,"b":"Motorola","s":"motorola-g9-power"},{"n":"P. MOTOROLA ONE FUSION","p":45,"b":"Motorola","s":"motorola-one-fusion"},{"n":"P. MOTOROLA ONE MACRO / G8 PLAY","p":45,"b":"Motorola","s":"motorola-one-macro"},{"n":"P. MOTOROLA ONE VISION = ACTION","p":110,"b":"Motorola","s":"motorola-one-vision"},{"n":"P. NOKIA 3.1","p":70,"b":"Nokia","s":"nokia-3-1"},{"n":"P. NOKIA 5","p":55,"b":"Nokia","s":"nokia-5"},{"n":"P. NOKIA 5.1","p":65,"b":"Nokia","s":"nokia-5-1"},{"n":"P. NOKIA 6","p":55,"b":"Nokia","s":"nokia-6"},{"n":"P. NOKIA 6.1","p":55,"b":"Nokia","s":"nokia-6-1"},{"n":"P. NOKIA 6.1 PLUS","p":55,"b":"Nokia","s":"nokia-6-1-plus"},{"n":"P. OPPO A16 - A16S - A54S","p":45,"b":"Oppo/Realme","s":"oppo-a16"},{"n":"P. OPPO A53 - A32 - A33 - REALME 7I - C17","p":55,"b":"Oppo/Realme","s":"oppo-a53"},{"n":"P. OPPO A54 4G / OPPO A55 4G / A95 4G","p":45,"b":"Oppo/Realme","s":"oppo-a54"},{"n":"P. OPPO A58 4G","p":48,"b":"Oppo/Realme","s":"oppo-a58"},{"n":"P. OPPO A77 - A57 - A97 4G - A17 5G - A18 - A38 - A58 - A78 5G","p":45,"b":"Oppo/Realme","s":"oppo-a77"},{"n":"P. OPPO A78 4G AMOLED","p":145,"b":"Oppo/Realme","s":"oppo-a78-amoled"},{"n":"P. OPPO A78 4G INCELL","p":60,"b":"Oppo/Realme","s":"oppo-a78-incell"},{"n":"P. OPPO RENO 12F INCELL","p":70,"b":"Oppo/Realme","s":"oppo-reno-12f"},{"n":"P. OPPO RENO 6 LITE INCELL","p":55,"b":"Oppo/Realme","s":"oppo-reno-6-lite"},{"n":"P. OPPO RENO 7 4G AMOLED","p":140,"b":"Oppo/Realme","s":"oppo-reno-7-amoled"},{"n":"P. OPPO RENO 7 4G INCELL","p":55,"b":"Oppo/Realme","s":"oppo-reno-7-incell"},{"n":"P. REALME 6 PRO","p":85,"b":"Oppo/Realme","s":"realme-6-pro"},{"n":"P. REALME 7 PRO INCELL","p":50,"b":"Oppo/Realme","s":"realme-7-pro"},{"n":"P. REALME 9 - 9 PRO INCELL","p":50,"b":"Oppo/Realme","s":"realme-9"},{"n":"P. REALME 9I - 8I","p":50,"b":"Oppo/Realme","s":"realme-9i"},{"n":"P. REALME C11 2021 - C20 2021 - C21 2021","p":45,"b":"Oppo/Realme","s":"realme-c11"},{"n":"P. REALME C21Y / C25 Y","p":45,"b":"Oppo/Realme","s":"realme-c21y"},{"n":"P. REALME C3 - 6I - OPPO A9 2020 - OPPO A5 2020","p":45,"b":"Oppo/Realme","s":"realme-c3"},{"n":"P. REALME C30S","p":45,"b":"Oppo/Realme","s":"realme-c30s"},{"n":"P. REALME C31 - C35","p":50,"b":"Oppo/Realme","s":"realme-c31"},{"n":"P. REALME C33 - C30 2022 - C30 F","p":50,"b":"Oppo/Realme","s":"realme-c33"},{"n":"P. REALME C53","p":50,"b":"Oppo/Realme","s":"realme-c53"},{"n":"P. REALME C55 - OPPO A58 4G - A79 5G","p":50,"b":"Oppo/Realme","s":"realme-c55"},{"n":"P. SAMSUNG A01 CORE","p":45,"b":"Samsung","s":"samsung-a01-core"},{"n":"P. SAMSUNG A01 M","p":45,"b":"Samsung","s":"samsung-a01"},{"n":"P. SAMSUNG A02S/A03S/A03/A04E","p":40,"b":"Samsung","s":"samsung-a02s"},{"n":"P. SAMSUNG A03 CORE","p":43,"b":"Samsung","s":"samsung-a03-core"},{"n":"P. SAMSUNG A04","p":45,"b":"Samsung","s":"samsung-a04"},{"n":"P. SAMSUNG A04S","p":50,"b":"Samsung","s":"samsung-a04s"},{"n":"P. SAMSUNG A05","p":50,"b":"Samsung","s":"samsung-a05"},{"n":"P. SAMSUNG A05S","p":50,"b":"Samsung","s":"samsung-a05s"},{"n":"P. SAMSUNG A06 ORIGINAL","p":50,"b":"Samsung","s":"samsung-a06"},{"n":"P. SAMSUNG A07 ORIGINAL","p":50,"b":"Samsung","s":"samsung-a07"},{"n":"P. SAMSUNG A10","p":40,"b":"Samsung","s":"samsung-a10"},{"n":"P. SAMSUNG A10E","p":45,"b":"Samsung","s":"samsung-a10e"},{"n":"P. SAMSUNG A10S","p":40,"b":"Samsung","s":"samsung-a10s"},{"n":"P. SAMSUNG A11","p":45,"b":"Samsung","s":"samsung-a11"},{"n":"P. SAMSUNG A12 - A02 - 12 5F - 12 7F - A32 5G","p":40,"b":"Samsung","s":"samsung-a12"},{"n":"P. SAMSUNG A13 4G","p":45,"b":"Samsung","s":"samsung-a13-4g"},{"n":"P. SAMSUNG A14 4G","p":50,"b":"Samsung","s":"samsung-a14-4g"},{"n":"P. SAMSUNG A14 5G","p":50,"b":"Samsung","s":"samsung-a14-5g"},{"n":"P. SAMSUNG A15 AMOLED C/B","p":120,"b":"Samsung","s":"samsung-a15-amoled"},{"n":"P. SAMSUNG A15 INCELL C/B","p":55,"b":"Samsung","s":"samsung-a15-incell"},{"n":"P. SAMSUNG A16 4G - 5G INCELL","p":50,"b":"Samsung","s":"samsung-a16-incell"},{"n":"P. SAMSUNG A16 4G AMOLED","p":130,"b":"Samsung","s":"samsung-a16-amoled"},{"n":"P. SAMSUNG A16 4G AMOLED C/B","p":145,"b":"Samsung","s":"samsung-a16-4g-amoled"},{"n":"P. SAMSUNG A16 4G INCELL C/B","p":60,"b":"Samsung","s":"samsung-a16-4g-incell"},{"n":"P. SAMSUNG A20 AMOLED C/B","p":85,"b":"Samsung","s":"samsung-a20-amoled"},{"n":"P. SAMSUNG A20 INCELL C/B","p":50,"b":"Samsung","s":"samsung-a20-incell"},{"n":"P. SAMSUNG A20S","p":45,"b":"Samsung","s":"samsung-a20s"},{"n":"P. SAMSUNG A20S C/B","p":50,"b":"Samsung","s":"samsung-a20s-con-marco"},{"n":"P. SAMSUNG A21","p":50,"b":"Samsung","s":"samsung-a21"},{"n":"P. SAMSUNG A21S","p":45,"b":"Samsung","s":"samsung-a21s"},{"n":"P. SAMSUNG A21S C/B","p":50,"b":"Samsung","s":"samsung-a21s-con-marco"},{"n":"P. SAMSUNG A22 4G AMOLED C/B","p":85,"b":"Samsung","s":"samsung-a22-4g-amoled"},{"n":"P. SAMSUNG A22 4G INCELL C/B","p":50,"b":"Samsung","s":"samsung-a22-4g-incell"},{"n":"P. SAMSUNG A22 5G","p":50,"b":"Samsung","s":"samsung-a22-5g"},{"n":"P. SAMSUNG A23 - A13 4G","p":50,"b":"Samsung","s":"samsung-a23"},{"n":"P. SAMSUNG A24 AMOLED C/B","p":120,"b":"Samsung","s":"samsung-a24-amoled"},{"n":"P. SAMSUNG A24 INCELL C/B","p":65,"b":"Samsung","s":"samsung-a24-incell"},{"n":"P. SAMSUNG A25 AMOLED C/B","p":125,"b":"Samsung","s":"samsung-a25-amoled"},{"n":"P. SAMSUNG A25 INCELL C/B","p":60,"b":"Samsung","s":"samsung-a25-incell"},{"n":"P. SAMSUNG A26 INCELL C/B","p":65,"b":"Samsung","s":"samsung-a26-incell"},{"n":"P. SAMSUNG A30S AMOLED C/B","p":85,"b":"Samsung","s":"samsung-a30s-amoled"},{"n":"P. SAMSUNG A30S INCELL C/B","p":50,"b":"Samsung","s":"samsung-a30s-incell"},{"n":"P. SAMSUNG A31 AMOLED C/B","p":90,"b":"Samsung","s":"samsung-a31-amoled"},{"n":"P. SAMSUNG A31 INCELL C/B","p":50,"b":"Samsung","s":"samsung-a31-incell"},{"n":"P. SAMSUNG A32 4G AMOLED C/B","p":90,"b":"Samsung","s":"samsung-a32-4g-amoled"},{"n":"P. SAMSUNG A32 4G INCELL C/B","p":50,"b":"Samsung","s":"samsung-a32-4g-incell"},{"n":"P. SAMSUNG A33 5G AMOLED C/B","p":120,"b":"Samsung","s":"samsung-a33-5g-amoled"},{"n":"P. SAMSUNG A33 5G INCELL C/B","p":60,"b":"Samsung","s":"samsung-a33-5g-incell"},{"n":"P. SAMSUNG A34 5G AMOLED C/B","p":120,"b":"Samsung","s":"samsung-a34-5g-amoled"},{"n":"P. SAMSUNG A34 5G INCELL C/B","p":65,"b":"Samsung","s":"samsung-a34-5g-incell"},{"n":"P. SAMSUNG A35 AMOLED C/B","p":135,"b":"Samsung","s":"samsung-a35-amoled"},{"n":"P. SAMSUNG A35 INCELL C/B","p":70,"b":"Samsung","s":"samsung-a35-incell"},{"n":"P. SAMSUNG A36 AMOLED C/B","p":140,"b":"Samsung","s":"samsung-a36-amoled"},{"n":"P. SAMSUNG A36 INCELL C/B","p":75,"b":"Samsung","s":"samsung-a36-incell"},{"n":"P. SAMSUNG A50/A30 AMOLED C/B","p":85,"b":"Samsung","s":"samsung-a50-amoled"},{"n":"P. SAMSUNG A50/A30 INCELL C/B","p":50,"b":"Samsung","s":"samsung-a50-incell"},{"n":"P. SAMSUNG A51 AMOLED C/B","p":85,"b":"Samsung","s":"samsung-a51-amoled"},{"n":"P. SAMSUNG A51 INCELL C/B","p":50,"b":"Samsung","s":"samsung-a51-incell"},{"n":"P. SAMSUNG A52 - A52S 4G AMOLED C/B","p":100,"b":"Samsung","s":"samsung-a52-amoled"},{"n":"P. SAMSUNG A52 - A52S 4G INCELL C/B","p":55,"b":"Samsung","s":"samsung-a52-incell"},{"n":"P. SAMSUNG A53 5G AMOLED C/B","p":115,"b":"Samsung","s":"samsung-a53-5g-amoled"},{"n":"P. SAMSUNG A53 5G INCELL C/B","p":60,"b":"Samsung","s":"samsung-a53-5g-incell"},{"n":"P. SAMSUNG A54 5G AMOLED C/B","p":120,"b":"Samsung","s":"samsung-a54-5g-amoled"},{"n":"P. SAMSUNG A54 5G INCELL C/B","p":65,"b":"Samsung","s":"samsung-a54-5g-incell"},{"n":"P. SAMSUNG A55 AMOLED C/B","p":130,"b":"Samsung","s":"samsung-a55-amoled"},{"n":"P. SAMSUNG A55 INCELL C/B","p":70,"b":"Samsung","s":"samsung-a55-incell"},{"n":"P. SAMSUNG A56 AMOLED C/B","p":160,"b":"Samsung","s":"samsung-a56-amoled"},{"n":"P. SAMSUNG A56 INCELL C/B","p":90,"b":"Samsung","s":"samsung-a56-incell"},{"n":"P. SAMSUNG A7 2018 AMOLED","p":100,"b":"Samsung","s":"samsung-a7-2018-amoled"},{"n":"P. SAMSUNG A7 2018 INCELL","p":50,"b":"Samsung","s":"samsung-a7-2018-incell"},{"n":"P. SAMSUNG A70 AMOLED C/B","p":135,"b":"Samsung","s":"samsung-a70-amoled"},{"n":"P. SAMSUNG A70 INCELL C/B","p":50,"b":"Samsung","s":"samsung-a70-incell"},{"n":"P. SAMSUNG A71 AMOLED C/B","p":130,"b":"Samsung","s":"samsung-a71-amoled"},{"n":"P. SAMSUNG A71 INCELL C/BASE","p":65,"b":"Samsung","s":"samsung-a71-incell"},{"n":"P. SAMSUNG A72 AMOLED C/B","p":150,"b":"Samsung","s":"samsung-a72-amoled"},{"n":"P. SAMSUNG A72 INCELL C/B","p":65,"b":"Samsung","s":"samsung-a72-incell"},{"n":"P. SAMSUNG J1 2016 INCELL","p":45,"b":"Samsung","s":"samsung-j1-2016"},{"n":"P. SAMSUNG J4 - J6 PLUS ORIGINAL","p":42,"b":"Samsung","s":"samsung-j4"},{"n":"P. SAMSUNG J4 AMOLED","p":70,"b":"Samsung","s":"samsung-j4-amoled"},{"n":"P. SAMSUNG J4 INCELL","p":40,"b":"Samsung","s":"samsung-j4-incell"},{"n":"P. SAMSUNG J5 AMOLED NEGRO","p":70,"b":"Samsung","s":"samsung-j5-amoled"},{"n":"P. SAMSUNG J5 INCELL NEGRO","p":35,"b":"Samsung","s":"samsung-j5-incell"},{"n":"P. SAMSUNG J5 PRIME NEGRO","p":45,"b":"Samsung","s":"samsung-j5-prime"},{"n":"P. SAMSUNG J6 AMOLED","p":75,"b":"Samsung","s":"samsung-j6-amoled"},{"n":"P. SAMSUNG J6 INCELL","p":45,"b":"Samsung","s":"samsung-j6-incell"},{"n":"P. SAMSUNG J7 AMOLED NEGRO","p":80,"b":"Samsung","s":"samsung-j7-amoled"},{"n":"P. SAMSUNG J7 INCELL","p":45,"b":"Samsung","s":"samsung-j7-incell"},{"n":"P. SAMSUNG J7 NEO AMOLED","p":80,"b":"Samsung","s":"samsung-j7-neo-amoled"},{"n":"P. SAMSUNG J7 NEO INCELL","p":45,"b":"Samsung","s":"samsung-j7-neo-incell"},{"n":"P. SAMSUNG J7 PRIME NEGRO","p":45,"b":"Samsung","s":"samsung-j7-prime"},{"n":"P. SAMSUNG J7 PRO AMOLED","p":80,"b":"Samsung","s":"samsung-j7-pro-amoled"},{"n":"P. SAMSUNG J7 PRO INCELL","p":45,"b":"Samsung","s":"samsung-j7-pro-incell"},{"n":"P. SAMSUNG LCD J1 MINI","p":45,"b":"Samsung","s":"samsung-j1-mini"},{"n":"P. SAMSUNG S20 FE 4G AMOLED C/M","p":120,"b":"Samsung","s":"samsung-s20-fe"},{"n":"P. SAMSUNG S4 C/B","p":45,"b":"Samsung","s":"samsung-s4"},{"n":"P. SONNY XA ULTRA C/B","p":80,"b":"Otros","s":"sony-xperia-xa-ultra"},{"n":"P. SPARK 10 PRO - 20 PRO - POVA 5 - INFINIX HOT 30","p":55,"b":"Tecno/Infinix","s":"tecno-spark-10-pro"},{"n":"P. SPARK 20 - SPARK 20C - SPARK GO (2024) - HOT 40I - POP 8 - INFINIX SMART 8","p":50,"b":"Tecno/Infinix","s":"tecno-spark-20"},{"n":"P. TECNO POP 7 - POP 7 PRO - SPARK 10 - SPARK 10C - SPARK GO (2023) - INFINIX SMART 7","p":50,"b":"Tecno/Infinix","s":"tecno-pop-7"},{"n":"P. TECNO SPARK 6 - CAMON 16 - POVA - NOTE 8I - HOT 10","p":48,"b":"Tecno/Infinix","s":"tecno-spark-6"},{"n":"P. TECNO SPARK 6 GO - SPARK GO (2020) - INFINIX HOT 10 LITE - INFINIX SMART 5","p":50,"b":"Tecno/Infinix","s":"tecno-spark-6-go"},{"n":"P. VIVO V40SE AMOLED","p":130,"b":"Vivo","s":"vivo-v40se"},{"n":"P. VIVO Y03","p":45,"b":"Vivo","s":"vivo-y03"},{"n":"P. VIVO Y11S - Y15A - Y15S - Y20S - Y20 - Y20I -","p":55,"b":"Vivo","s":"vivo-y20"},{"n":"P. VIVO Y21S - Y21 - Y16 - Y30","p":45,"b":"Vivo","s":"vivo-y21"},{"n":"P. VIVO Y22","p":50,"b":"Vivo","s":"vivo-y22"},{"n":"P. VIVO Y33S - VIVO Y55 5G","p":45,"b":"Vivo","s":"vivo-y33s"},{"n":"P. VIVO Y53S","p":55,"b":"Vivo","s":"vivo-y53s"},{"n":"P. XIAOMI MI 11 LITE AMOLED","p":130,"b":"Xiaomi","s":"xiaomi-mi-11-lite-amoled"},{"n":"P. XIAOMI MI 11 LITE INCELL","p":55,"b":"Xiaomi","s":"xiaomi-mi-11-lite-incell"},{"n":"P. XIAOMI MI 11T PRO AMOLED","p":130,"b":"Xiaomi","s":"xiaomi-11t-pro-amoled"},{"n":"P. XIAOMI MI 11T PRO INCELL","p":65,"b":"Xiaomi","s":"xiaomi-11t-pro-incell"},{"n":"P. XIAOMI MI A3 AMOLED","p":130,"b":"Xiaomi","s":"xiaomi-mi-a3-amoled"},{"n":"P. XIAOMI MI A3 INCELL","p":50,"b":"Xiaomi","s":"xiaomi-mi-a3-incell"},{"n":"P. XIAOMI MI NOTE 10 LITE AMOLED","p":150,"b":"Xiaomi","s":"xiaomi-mi-note-10-lite"},{"n":"P. XIAOMI NOTE 10 5G - POCO M3 PRO 5G","p":50,"b":"Xiaomi","s":"xiaomi-note-10-5g"},{"n":"P. XIAOMI NOTE 10 PRO - NOTE 11 PRO - NOTE 12 PRO - POCO X4 PRO 5G - NOTE 13 4G - NOTE 14 4G/5G  AMOLED","p":115,"b":"Xiaomi","s":"xiaomi-redmi-note-10-pro-amoled"},{"n":"P. XIAOMI NOTE 10 PRO - NOTE 11 PRO - NOTE 12 PRO - POCO X4 PRO 5G - NOTE 13 4G - NOTE 14 4G/5G INCELL","p":55,"b":"Xiaomi","s":"xiaomi-redmi-note-10-pro-incell"},{"n":"P. XIAOMI NOTE 10/10S AMOLED","p":90,"b":"Xiaomi","s":"xiaomi-redmi-note-10-amoled"},{"n":"P. XIAOMI NOTE 10/10S/ INCELL","p":45,"b":"Xiaomi","s":"xiaomi-redmi-note-10-incell"},{"n":"P. XIAOMI NOTE 11 4G - NOTE 11S - NOTE 12S - POCO M4 PRO 4G AMOLED -","p":95,"b":"Xiaomi","s":"xiaomi-redmi-note-11-amoled"},{"n":"P. XIAOMI NOTE 11 4G - NOTE 11S - NOTE 12S - POCO X4 PRO 4G INCELL","p":50,"b":"Xiaomi","s":"xiaomi-redmi-note-11-incell"},{"n":"P. XIAOMI NOTE 11 5G - NOTE 11S 5G - POCO M4 PRO 5G","p":50,"b":"Xiaomi","s":"xiaomi-redmi-note-11-5g"},{"n":"P. XIAOMI NOTE 12 - POCO X5 AMOLED","p":110,"b":"Xiaomi","s":"xiaomi-redmi-note-12-amoled"},{"n":"P. XIAOMI NOTE 12 - POCO X5 INCELL","p":50,"b":"Xiaomi","s":"xiaomi-redmi-note-12-incell"},{"n":"P. XIAOMI NOTE 12 PRO PLUS INCELL","p":60,"b":"Xiaomi","s":"xiaomi-redmi-note-12-pro-incell"},{"n":"P. XIAOMI NOTE 13 - 14 4G AMOLED","p":115,"b":"Xiaomi","s":"xiaomi-redmi-note-13-amoled"},{"n":"P. XIAOMI NOTE 13 - 14 4G INCELL","p":50,"b":"Xiaomi","s":"xiaomi-redmi-note-13-incell"},{"n":"P. XIAOMI NOTE 13 PRO - POCO M6 PRO 4G AMOLED","p":130,"b":"Xiaomi","s":"xiaomi-redmi-note-13-pro-amoled"},{"n":"P. XIAOMI NOTE 13 PRO - POCO M6 PRO 4G INCELL","p":60,"b":"Xiaomi","s":"xiaomi-redmi-note-13-pro-incell"},{"n":"P. XIAOMI Note 14 pro 5g AMOLED","p":150,"b":"Xiaomi","s":"xiaomi-redmi-note-14-pro-amoled"},{"n":"P. XIAOMI Note 14 pro INCELL","p":70,"b":"Xiaomi","s":"xiaomi-redmi-note-14-pro-incell"},{"n":"P. XIAOMI NOTE 7","p":45,"b":"Xiaomi","s":"xiaomi-redmi-note-7"},{"n":"P. XIAOMI NOTE 8","p":45,"b":"Xiaomi","s":"xiaomi-redmi-note-8"},{"n":"P. XIAOMI NOTE 8 PRO","p":45,"b":"Xiaomi","s":"xiaomi-redmi-note-8-pro"},{"n":"P. XIAOMI NOTE 9 / REDMI 10X","p":45,"b":"Xiaomi","s":"xiaomi-redmi-note-9"},{"n":"P. XIAOMI NOTE 9 PRO - NOTE 9S","p":45,"b":"Xiaomi","s":"xiaomi-redmi-note-9-pro"},{"n":"P. XIAOMI NOTE 9T","p":45,"b":"Xiaomi","s":"xiaomi-redmi-note-9t"},{"n":"P. XIAOMI POCO F3 - MI 11I - REDMI K40 - REDMI K40 PRO - POCO F3 PRO - INCELL","p":60,"b":"Xiaomi","s":"xiaomi-poco-f3"},{"n":"P. XIAOMI POCO M3- REDMI 9T","p":45,"b":"Xiaomi","s":"xiaomi-poco-m3"},{"n":"P. XIAOMI POCO X3 GT - NOTE 10 PRO 5G","p":50,"b":"Xiaomi","s":"xiaomi-poco-x3-gt"},{"n":"P. XIAOMI POCO X3/X3 PRO","p":55,"b":"Xiaomi","s":"xiaomi-poco-x3"},{"n":"P. XIAOMI REDMI 10 4G","p":50,"b":"Xiaomi","s":"xiaomi-redmi-10-4g"},{"n":"P. XIAOMI REDMI 10 5G - POCO M4 5G - POCO M5 4G","p":50,"b":"Xiaomi","s":"xiaomi-redmi-10-5g"},{"n":"P. XIAOMI REDMI 10C - 12C - POCO C40","p":45,"b":"Xiaomi","s":"xiaomi-redmi-10c"},{"n":"P. XIAOMI REDMI 12 - 13","p":50,"b":"Xiaomi","s":"xiaomi-redmi-12"},{"n":"P. XIAOMI REDMI 13C - POCO C65","p":45,"b":"Xiaomi","s":"xiaomi-redmi-13c"},{"n":"P. XIAOMI REDMI 14C - POCO C71 -POCO C75","p":50,"b":"Xiaomi","s":"xiaomi-redmi-14c"},{"n":"P. XIAOMI REDMI 15C","p":55,"b":"Xiaomi","s":"xiaomi-redmi-15c"},{"n":"P. XIAOMI REDMI 6A","p":45,"b":"Xiaomi","s":"xiaomi-redmi-6a"},{"n":"P. XIAOMI REDMI 7- NOTE A7","p":50,"b":"Xiaomi","s":"xiaomi-redmi-7"},{"n":"P. XIAOMI REDMI 7A","p":50,"b":"Xiaomi","s":"xiaomi-redmi-7a"},{"n":"P. XIAOMI REDMI 8 = REDMI 8A","p":50,"b":"Xiaomi","s":"xiaomi-redmi-8"},{"n":"P. XIAOMI REDMI 9 - POCO M2","p":45,"b":"Xiaomi","s":"xiaomi-redmi-9"},{"n":"P. XIAOMI REDMI 9A / 9C / 10A / 9I / POCO C3","p":40,"b":"Xiaomi","s":"xiaomi-redmi-9a"},{"n":"P. XIAOMI REDMI A1 - A2","p":45,"b":"Xiaomi","s":"xiaomi-redmi-a1"},{"n":"P. XIAOMI REDMI A3 - REDMI A3X - POCO C61","p":45,"b":"Xiaomi","s":"xiaomi-redmi-a3"},{"n":"P. XIAOMI REDMI A5","p":50,"b":"Xiaomi","s":"xiaomi-redmi-a5"},{"n":"P. ZTE A3 LITE - ZTE L8","p":50,"b":"ZTE","s":"zte-a3-lite"},{"n":"P. ZTE A35","p":50,"b":"ZTE","s":"zte-a35"},{"n":"P. ZTE A35E","p":50,"b":"ZTE","s":"zte-a35e"},{"n":"P. ZTE A36","p":55,"b":"ZTE","s":"zte-a36"},{"n":"P. ZTE A5 2019","p":55,"b":"ZTE","s":"zte-a5-2019"},{"n":"P. ZTE A51- A71","p":50,"b":"ZTE","s":"zte-a51"},{"n":"P. ZTE A510","p":40,"b":"ZTE","s":"zte-a510"},{"n":"P. ZTE A520","p":40,"b":"ZTE","s":"zte-a520"},{"n":"P. ZTE A521 C/B","p":45,"b":"ZTE","s":"zte-a521"},{"n":"P. ZTE A54 - A34","p":50,"b":"ZTE","s":"zte-a54"},{"n":"P. ZTE A55 - A35","p":50,"b":"ZTE","s":"zte-a55"},{"n":"P. ZTE A6 MAX","p":45,"b":"ZTE","s":"zte-a6-max"},{"n":"P. ZTE A602","p":40,"b":"ZTE","s":"zte-a602"},{"n":"P. ZTE A612","p":40,"b":"ZTE","s":"zte-a612"},{"n":"P. ZTE A7 2020/A5 2020/A7 2019","p":50,"b":"ZTE","s":"zte-a7-2020"},{"n":"P. ZTE A73 4G - V50 SMART","p":65,"b":"ZTE","s":"zte-a73"},{"n":"P. ZTE A7S 2020","p":50,"b":"ZTE","s":"zte-a7s-2020"},{"n":"P. ZTE L210 / A31 PLUS","p":50,"b":"ZTE","s":"zte-l210"},{"n":"P. ZTE V10 VITA","p":50,"b":"ZTE","s":"zte-v10-vita"},{"n":"P. ZTE V30 VITA / V20 SMART","p":50,"b":"ZTE","s":"zte-v30-vita"},{"n":"P. ZTE V40 DESIGN","p":55,"b":"ZTE","s":"zte-v40-design"},{"n":"P. ZTE V40VITA - A72 - V40 SMART - A72S - V41 SMART","p":50,"b":"ZTE","s":"zte-v40-vita"},{"n":"P. ZTE V50 DESIGN 4G","p":55,"b":"ZTE","s":"zte-v50-design"},{"n":"P. ZTE V50 VITA","p":50,"b":"ZTE","s":"zte-v50-vita"},{"n":"P. ZTE V6","p":40,"b":"ZTE","s":"zte-v6"},{"n":"P. ZTE V60 SMART - V60 VITA - V60 DESIGN - A75 4G - AXON 60","p":50,"b":"ZTE","s":"zte-v60-smart"},{"n":"P. ZTE V60 VITA","p":50,"b":"ZTE","s":"zte-v60-vita"},{"n":"P. ZTE V9 VITA","p":40,"b":"ZTE","s":"zte-v9-vita"},{"n":"P. ZTE VSMART","p":45,"b":"ZTE","s":"zte-vsmart"},{"n":"P.LG G4 STYLUS","p":50,"b":"LG","s":"lg-g4-stylus"},{"n":"PEGAMENTO BLACK","p":10,"b":"Otros","s":"pegamento"},{"n":"TACTIL Y6 2019","p":10,"b":"Otros","s":"huawei-y6-2019"},{"n":"ZTE A53","p":55,"b":"ZTE","s":"zte-a53"}];
+
+const ITOUCH_BASE = 'https://itouchperu.pe';
+// Build image src from itouchperu product URL
+function getImg(item) {
+  return `${ITOUCH_BASE}/producto/pantalla-${item.s}/`;
+}
+
+// Colors per brand for placeholder
+const BC={"Samsung":"#1428A0","Xiaomi":"#FF6900","Motorola":"#E1000F","Huawei":"#CF0A2C","Honor":"#2B4EFF","iPhone":"#555","LG":"#A50034","Oppo/Realme":"#1D4ED8","ZTE":"#0066B3","Nokia":"#005AFF","Vivo":"#415FFF","Tecno/Infinix":"#FF5C00","Otros":"#666"};
+
+function getBadge(n){
+  const u=n.toUpperCase();
+  if(u.includes('AMOLED'))return'<span class="badge b-amoled">AMOLED</span>';
+  if(u.includes('INCELL'))return'<span class="badge b-incell">INCELL</span>';
+  if(u.includes('ORIGINAL'))return'<span class="badge b-orig">ORIG</span>';
+  return'';
+}
+
+let curB='Todos',curQ='',filtered=[];
+
+function cardHTML(item,i){
+  const badge=getBadge(item.n);
+  const bc=BC[item.b]||'#555';
+  const initials=item.b.substring(0,2).toUpperCase();
+  const imgSrc=`${ITOUCH_BASE}/wp-content/uploads/2024/01/pantalla-${item.s}-300x300.jpg`;
+  return`<div class="card" onclick="openModal(${i})">
+    <div class="card-img" id="iw${i}">
+      <img id="ci${i}" src="${imgSrc}" alt="${item.n}"
+        onload="this.classList.add('ok');document.querySelector('#iw${i} .ph').style.display='none'"
+        onerror="tryFallback(${i},this)"/>
+      <div class="ph" style="background:${bc}18;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="${bc}" stroke-width="1.2" style="opacity:.4"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="16" r="1"/></svg>
+        <span style="color:${bc};font-weight:600;font-size:11px;">${item.b}</span>
+      </div>
+      ${badge}
+    </div>
+    <div class="card-body">
+      <div class="card-brand">${item.b}</div>
+      <div class="card-name">${item.n.replace(/^P\.\s*/,'')}</div>
+      <div class="card-foot">
+        <div><span class="price">S/ ${item.p}</span><br><span class="price-sub">precio unit.</span></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+const fallbacks={};
+function tryFallback(i,img){
+  const item=filtered[i];
+  if(!item)return;
+  const f=fallbacks[i]||0;
+  fallbacks[i]=f+1;
+  const slug=item.s;
+  const tries=[
+    `${ITOUCH_BASE}/wp-content/uploads/2023/12/pantalla-${slug}-300x300.jpg`,
+    `${ITOUCH_BASE}/wp-content/uploads/2024/02/pantalla-${slug}-300x300.jpg`,
+    `${ITOUCH_BASE}/wp-content/uploads/2024/03/pantalla-${slug}-300x300.jpg`,
+    `${ITOUCH_BASE}/wp-content/uploads/2023/11/pantalla-${slug}-300x300.jpg`,
+    `${ITOUCH_BASE}/wp-content/uploads/2025/01/pantalla-${slug}-300x300.jpg`,
+  ];
+  if(f<tries.length){ img.src=tries[f]; }
+  else{ img.style.display='none'; }
+}
+
+function render(){
+  const sort=document.querySelector('.sort-sel').value;
+  let d=[...filtered];
+  if(sort==='pa') d.sort((a,b)=>a.p-b.p);
+  else if(sort==='pd') d.sort((a,b)=>b.p-a.p);
+  else if(sort==='az') d.sort((a,b)=>a.n.localeCompare(b.n));
+  filtered=d;
+  const g=document.getElementById('grid');
+  if(!d.length){g.innerHTML='<div class="empty"><div class="empty-ic">🔍</div><div class="empty-t">Sin resultados</div><div class="empty-s">Prueba con otro término</div></div>';document.getElementById('rcnt').textContent='0';document.getElementById('badge-cnt').textContent='0';return;}
+  g.innerHTML=d.map((it,i)=>cardHTML(it,i)).join('');
+  document.getElementById('rcnt').textContent=d.length;
+  document.getElementById('badge-cnt').textContent=d.length;
+  lazyLoad();
+}
+
+function lazyLoad(){
+  const imgs=document.querySelectorAll('.card-img img:not(.ok)');
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const img=e.target;
+        if(!img.dataset.loaded){ img.dataset.loaded='1'; }
+        obs.unobserve(img);
+      }
+    });
+  },{rootMargin:'300px'});
+  imgs.forEach(img=>obs.observe(img));
+}
+
+function applyFilters(){
+  filtered=RAW.filter(item=>{
+    const mb=curB==='Todos'||item.b===curB;
+    const mq=!curQ||item.n.toLowerCase().includes(curQ.toLowerCase())||item.b.toLowerCase().includes(curQ.toLowerCase());
+    return mb&&mq;
+  });
+  render();
+}
+
+function setChip(el){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  curB=el.dataset.b;
+  applyFilters();
+}
+
+function onSearch(){
+  curQ=document.getElementById('srch').value;
+  document.getElementById('clr').classList.toggle('on',curQ.length>0);
+  applyFilters();
+}
+
+function clearSearch(){
+  document.getElementById('srch').value='';curQ='';
+  document.getElementById('clr').classList.remove('on');
+  applyFilters();
+  document.getElementById('srch').focus();
+}
+
+// MODAL
+function openModal(i){
+  const item=filtered[i];
+  if(!item)return;
+  document.getElementById('mbrnd').textContent=item.b;
+  document.getElementById('mname').textContent=item.n.replace(/^P\.\s*/,'');
+  document.getElementById('mprice').textContent='S/ '+item.p;
+  const mimg=document.getElementById('mimg');
+  const ci=document.getElementById('ci'+i);
+  if(ci&&ci.classList.contains('ok')){ mimg.src=ci.src; }
+  else{ mimg.src=`${ITOUCH_BASE}/wp-content/uploads/2024/01/pantalla-${item.s}-300x300.jpg`; }
+  const msg=encodeURIComponent(`Hola FixMovil, necesito este modelo: ${item.n.replace(/^P\.\s*/,'')} — Precio: S/ ${item.p}`);
+  document.getElementById('wabtn').href=`https://wa.me/${WA}?text=${msg}`;
+  document.getElementById('ovl').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(){
+  document.getElementById('ovl').classList.remove('on');
+  document.body.style.overflow='';
+}
+
+function maybeClose(e){
+  if(e.target===document.getElementById('ovl')) closeModal();
+}
+
+window.addEventListener('scroll',()=>{
+  document.getElementById('stb').classList.toggle('on',scrollY>400);
+});
+
+applyFilters();
+</script>
+</body>
+</html>
